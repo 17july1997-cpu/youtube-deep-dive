@@ -1,0 +1,209 @@
+{
+  "skill_name": "youtube-deep-dive",
+  "evals": [
+    {
+      "id": 1,
+      "name": "memory-fight",
+      "prompt": "Deep dive this YouTube video for me: https://youtu.be/4KAF72BTyCE — I want Format D (Complete Handbook) and Standard research depth.",
+      "expected_output": "A comprehensive knowledge guide (.md file) covering the AI memory wars between Anthropic and OpenAI, with video content faithfully captured in handbook format and research additions clearly labeled.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "output_file_exists",
+          "description": "A .md file was created in the output directory",
+          "type": "file_exists",
+          "check": "any .md file present in outputs/"
+        },
+        {
+          "id": "has_research_labels",
+          "description": "File contains '[Added by research]' — research is labeled, not silently blended with video content",
+          "type": "content_contains",
+          "check": "file contains '[Added by research]'"
+        },
+        {
+          "id": "has_video_reference",
+          "description": "File references the video title or URL so the source is traceable",
+          "type": "content_contains",
+          "check": "file contains '4KAF72BTyCE' or 'Anthropic' and 'Memory'"
+        },
+        {
+          "id": "format_d_structure",
+          "description": "File uses handbook/chapter structure (Format D) — has 'Part' headers or numbered chapter sections",
+          "type": "content_contains",
+          "check": "file contains 'Part ' or '## Chapter' or section-by-section video-order structure"
+        },
+        {
+          "id": "adequate_length",
+          "description": "Standard depth output is at least 1,200 words",
+          "type": "word_count",
+          "check": "word count >= 1200"
+        },
+        {
+          "id": "has_source_header",
+          "description": "File opens with a source/metadata header (video title, URL, format, depth)",
+          "type": "content_structure",
+          "check": "first 10 lines contain 'Source:' or the video URL"
+        },
+        {
+          "id": "no_empty_sections",
+          "description": "No section header is immediately followed by another header — every section has content",
+          "type": "content_structure",
+          "check": "no pattern of two consecutive ## headers with nothing between them"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "agents-problem",
+      "prompt": "Build me a knowledge guide from this video: https://youtu.be/2PWJu6uAaoU — Use Format A (Concept-First) and Standard research depth.",
+      "expected_output": "A concept-organized knowledge guide (.md file) about the real problems with AI agents, with community research from Reddit/GitHub integrated and labeled.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "output_file_exists",
+          "description": "A .md file was created in the output directory",
+          "type": "file_exists",
+          "check": "any .md file present in outputs/"
+        },
+        {
+          "id": "has_research_labels",
+          "description": "File contains '[Added by research]' — research is labeled, not silently blended",
+          "type": "content_contains",
+          "check": "file contains '[Added by research]'"
+        },
+        {
+          "id": "has_video_reference",
+          "description": "File references the video title or URL",
+          "type": "content_contains",
+          "check": "file contains '2PWJu6uAaoU' or 'AI Agents'"
+        },
+        {
+          "id": "format_a_structure",
+          "description": "File uses concept-based structure (Format A) — organized by topic/concept, NOT in video-chronological 'Part 1/Part 2' order",
+          "type": "content_structure",
+          "check": "section headers are concept names (e.g. 'The Core Problem', 'Why Agents Fail') not 'Part 1', 'Part 2'"
+        },
+        {
+          "id": "adequate_length",
+          "description": "Standard depth output is at least 1,200 words",
+          "type": "word_count",
+          "check": "word count >= 1200"
+        },
+        {
+          "id": "has_source_header",
+          "description": "File opens with a source/metadata header",
+          "type": "content_structure",
+          "check": "first 10 lines contain 'Source:' or the video URL"
+        },
+        {
+          "id": "no_empty_sections",
+          "description": "No hollow sections — every header has content beneath it",
+          "type": "content_structure",
+          "check": "no consecutive ## headers with nothing between them"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "anthropic-leak",
+      "prompt": "Analyze this YouTube video and give me a deep dive: https://youtu.be/FtCdYhspm7w — Format D, Light research depth.",
+      "expected_output": "A handbook-style knowledge guide (.md file) covering the Anthropic $2.5B leak analysis and the 12 critical agent components, with light research additions.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "output_file_exists",
+          "description": "A .md file was created in the output directory",
+          "type": "file_exists",
+          "check": "any .md file present in outputs/"
+        },
+        {
+          "id": "has_research_labels",
+          "description": "File contains '[Added by research]' labels",
+          "type": "content_contains",
+          "check": "file contains '[Added by research]'"
+        },
+        {
+          "id": "has_video_reference",
+          "description": "File references the video title or URL",
+          "type": "content_contains",
+          "check": "file contains 'FtCdYhspm7w' or 'Anthropic' and '12'"
+        },
+        {
+          "id": "format_d_structure",
+          "description": "File uses handbook/chapter structure (Format D)",
+          "type": "content_structure",
+          "check": "file uses video-order sectioning — 'Part' or numbered chapters"
+        },
+        {
+          "id": "adequate_length_light",
+          "description": "Light depth output is at least 700 words",
+          "type": "word_count",
+          "check": "word count >= 700"
+        },
+        {
+          "id": "captures_12_pieces",
+          "description": "Since the video covers '12 Critical Pieces', the guide should enumerate them — a key faithfulness check",
+          "type": "content_contains",
+          "check": "file references at least some of the 12 components/pieces"
+        },
+        {
+          "id": "no_empty_sections",
+          "description": "No hollow sections",
+          "type": "content_structure",
+          "check": "no consecutive ## headers with nothing between them"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "leaked-code",
+      "prompt": "Source of truth from this video: https://youtu.be/ro5jpbi5uYc — Format A (Concept-First), Standard research depth.",
+      "expected_output": "A concept-organized knowledge guide (.md file) synthesizing the leaked AI code analysis and what it means for AI tools, with research additions labeled.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "output_file_exists",
+          "description": "A .md file was created in the output directory",
+          "type": "file_exists",
+          "check": "any .md file present in outputs/"
+        },
+        {
+          "id": "has_research_labels",
+          "description": "File contains '[Added by research]' labels",
+          "type": "content_contains",
+          "check": "file contains '[Added by research]'"
+        },
+        {
+          "id": "has_video_reference",
+          "description": "File references the video title or URL",
+          "type": "content_contains",
+          "check": "file contains 'ro5jpbi5uYc' or '512,000' or 'leaked'"
+        },
+        {
+          "id": "format_a_structure",
+          "description": "File uses concept-based structure (Format A), not video-chronological",
+          "type": "content_structure",
+          "check": "section headers are concept names, not 'Part N'"
+        },
+        {
+          "id": "adequate_length",
+          "description": "Standard depth output is at least 1,200 words",
+          "type": "word_count",
+          "check": "word count >= 1200"
+        },
+        {
+          "id": "has_source_header",
+          "description": "File opens with a source/metadata header",
+          "type": "content_structure",
+          "check": "first 10 lines contain 'Source:' or the video URL"
+        },
+        {
+          "id": "no_empty_sections",
+          "description": "No hollow sections",
+          "type": "content_structure",
+          "check": "no consecutive ## headers with nothing between them"
+        }
+      ]
+    }
+  ]
+}
